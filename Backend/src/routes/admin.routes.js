@@ -2,27 +2,27 @@ import { Router } from "express";
 
 // ── Admin controller (users + charities + draw list) ─────────────────────────
 import {
-    getUsers,
-    getUserById,
-    adminGetCharities,
-    adminCreateCharity,
-    adminUpdateCharity,
-    adminDeleteCharity,
-    adminGetDraws,
+  getUsers,
+  getUserById,
+  adminGetCharities,
+  adminCreateCharity,
+  adminUpdateCharity,
+  adminDeleteCharity,
+  adminGetDraws,
 } from "../controllers/admin.controller.js";
 
 // ── Reuse existing draw controller for simulation/publish ─────────────────────
 import {
-    createDraw,
-    simulateDraw,
-    publishDraw,
+  createDraw,
+  simulateDraw,
+  publishDraw,
 } from "../controllers/draw.controller.js";
 
 // ── Reuse existing winner controller ─────────────────────────────────────────
 import {
-    adminGetWinners,
-    adminVerifyWinner,
-    adminPayoutWinner,
+  adminGetWinners,
+  adminVerifyWinner,
+  adminPayoutWinner,
 } from "../controllers/winner.controller.js";
 
 import authMiddleware from "../middleware/auth.middleware.js";
@@ -56,4 +56,3 @@ router.patch("/winners/:id/verify", adminVerifyWinner);
 router.patch("/winners/:id/payout", adminPayoutWinner);
 
 export default router;
-

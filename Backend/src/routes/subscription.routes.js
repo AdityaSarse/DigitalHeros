@@ -1,8 +1,8 @@
 import { Router } from "express";
 import {
-    getSubscription,
-    createSubscription,
-    cancelSubscription,
+  getSubscription,
+  createSubscription,
+  cancelSubscription,
 } from "../controllers/subscription.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 

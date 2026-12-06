@@ -1,9 +1,9 @@
 import { Router } from "express";
 import {
-    getCharities,
-    getCharityById,
-    selectCharity,
-    getMyCharity,
+  getCharities,
+  getCharityById,
+  selectCharity,
+  getMyCharity,
 } from "../controllers/charity.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 

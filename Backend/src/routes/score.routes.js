@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { createScore, getScores, updateScore, deleteScore } from "../controllers/score.controller.js";
+import {
+  createScore,
+  getScores,
+  updateScore,
+  deleteScore,
+} from "../controllers/score.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 
 const router = Router();

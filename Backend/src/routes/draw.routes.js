@@ -1,12 +1,12 @@
 import { Router } from "express";
 import {
-    createDraw,
-    simulateDraw,
-    publishDraw,
-    getDraws,
-    getDrawById,
-    getMyEntries,
-    enterDraw,
+  createDraw,
+  simulateDraw,
+  publishDraw,
+  getDraws,
+  getDrawById,
+  getMyEntries,
+  enterDraw,
 } from "../controllers/draw.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 import adminMiddleware from "../middleware/admin.middleware.js";

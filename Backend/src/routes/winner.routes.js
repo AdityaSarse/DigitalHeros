@@ -1,8 +1,8 @@
 import { Router } from "express";
 import {
-    getMyWinnings,
-    getWinnerById,
-    submitProof,
+  getMyWinnings,
+  getWinnerById,
+  submitProof,
 } from "../controllers/winner.controller.js";
 import authMiddleware from "../middleware/auth.middleware.js";
 
