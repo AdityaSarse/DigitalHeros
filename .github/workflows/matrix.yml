@@ -1,5 +1,8 @@
 name: Node CI Pipeline
 
+on:
+  workflow_dispatch:
+
 jobs:
   code-format:
     runs-on: ubuntu-latest
