@@ -1,10 +1,12 @@
-name: Node CI Pipeline
+# This workflow is triggered manually 
+# linting of multiple version of node for both frontend and backend
+name: Node linting
 
 on:
   workflow_dispatch:
 
 jobs:
-  code-format:
+  lint-backend:
     runs-on: ubuntu-latest
 
     strategy:
@@ -34,3 +36,86 @@ jobs:
       - name: Run Linter
         run: npm run lint
         working-directory: Backend
+
+  lint-frontend:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['22', '24']
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+          cache-dependency-path: 'Frontend/package-lock.json'
+
+      - name: Install Dependencies
+        run: npm ci
+        working-directory: Frontend
+
+      - name: Run Code Formatter
+        run: npm run format:check
+        working-directory: Frontend
+
+      - name: Run Linter
+        run: npm run lint
+        working-directory: Frontend
+
+  # Docker build and push image to Docker hub 
+
+  build-and-push-backend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push Backend image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./Backend
+          push: true
+          tags: |
+            ${{ vars.DOCKERHUB_USERNAME }}/miniledger-backend:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/miniledger-backend:${{ github.sha }}
+
+  build-and-push-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push Backend image
+        uses: docker/build-push-action@v7
+        with:
+          context: ./Frontend
+          push: true
+          tags: |
+            ${{ vars.DOCKERHUB_USERNAME }}/miniledger-backend:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/miniledger-backend:${{ github.sha }}
