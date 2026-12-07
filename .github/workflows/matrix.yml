@@ -3,7 +3,9 @@
 name: Node linting
 
 on:
-  workflow_dispatch:
+  #workflow_dispatch:
+  schedule:
+    - cron: 33 12 * * *
 
 jobs:
   lint-backend:
